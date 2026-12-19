@@ -110,7 +110,7 @@ h1 span {
   margin: 0;
   max-width: 34rem;
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text);
   line-height: 1.5;
 }
@@ -120,8 +120,6 @@ h1 span {
 }
 
 .role-secondary {
-  font-weight: 500;
-  color: var(--text-muted);
   margin-bottom: 0.85rem;
 }
 
@@ -364,6 +362,45 @@ h3 {
   gap: 0.25rem 1.25rem;
 }
 
+/* Keep Summary toggle and paper links on the same row, wrapping when full */
+@supports selector(::details-content) {
+  .paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .summary {
+    display: contents;
+  }
+
+  .summary summary {
+    order: 0;
+  }
+
+  .summary::details-content {
+    order: 2;
+    flex: 1 0 100%;
+  }
+
+  .summary:not([open])::details-content {
+    display: none;
+  }
+
+  .summary p {
+    margin: 0.5rem 0 0;
+  }
+
+  .paper-actions .links {
+    display: contents;
+  }
+
+  .paper-actions .links a {
+    order: 1;
+  }
+}
+
 footer {
   margin-top: 3.75rem;
   padding: 1.25rem 0;
@@ -514,7 +551,8 @@ footer p {
     min-height: 2.75rem;
   }
 
-  .links {
+  .links,
+  .paper-actions {
     column-gap: 1.5rem;
     row-gap: 0;
   }
