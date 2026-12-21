@@ -256,7 +256,7 @@ h2 {
 }
 
 h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.5rem;
   font-size: var(--fs-md);
   font-weight: 600;
   line-height: 1.4;
@@ -265,10 +265,18 @@ h3 {
 }
 
 .meta {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.35rem;
   font-size: var(--fs-sm);
   color: var(--text-muted);
   line-height: 1.55;
+}
+
+.meta-with-note {
+  margin-bottom: 0.15rem;
+}
+
+.meta-note {
+  font-size: var(--fs-xs);
 }
 
 .meta a {
